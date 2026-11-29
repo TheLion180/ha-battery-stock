@@ -1,0 +1,109 @@
+{
+  "title": "Batterievorrat",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Batterievorrat",
+        "description": "Verwaltet deinen Batterievorrat und sagt dir, wann du nachbestellen musst. Die Batterietypen legst du nach der Einrichtung unter „Konfigurieren“ an."
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Batterievorrat ist bereits eingerichtet."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Batterievorrat",
+        "menu_options": {
+          "add_type": "Batterietyp hinzufügen",
+          "edit_type": "Batterietyp bearbeiten",
+          "remove_type": "Batterietyp entfernen",
+          "settings": "Allgemeine Einstellungen"
+        }
+      },
+      "add_type": {
+        "title": "Batterietyp hinzufügen",
+        "data": {
+          "name": "Typ (z. B. AAA, CR2032)",
+          "min_stock": "Meldebestand",
+          "pack_size": "Packungsgröße",
+          "order_url": "Bestell-Link (optional)"
+        },
+        "data_description": {
+          "min_stock": "Bei diesem Bestand oder weniger wirst du zum Nachbestellen aufgefordert.",
+          "pack_size": "Wie viele Batterien in einer gekauften Packung sind."
+        }
+      },
+      "edit_type": {
+        "title": "Batterietyp bearbeiten",
+        "data": { "type": "Batterietyp" }
+      },
+      "edit_type_details": {
+        "title": "{type} bearbeiten",
+        "data": {
+          "min_stock": "Meldebestand",
+          "pack_size": "Packungsgröße",
+          "order_url": "Bestell-Link (optional)"
+        }
+      },
+      "remove_type": {
+        "title": "Batterietyp entfernen",
+        "description": "Der gespeicherte Bestand dieser Typen geht verloren.",
+        "data": { "types": "Zu entfernende Typen" }
+      },
+      "settings": {
+        "title": "Allgemeine Einstellungen",
+        "data": {
+          "lead_time_days": "Lieferzeit",
+          "notify_service": "Benachrichtigungsdienst (optional)",
+          "auto_deduct": "Batteriewechsel aus „Battery Notes“ automatisch abbuchen"
+        },
+        "data_description": {
+          "lead_time_days": "Wird bei der Berechnung des Bestelldatums berücksichtigt.",
+          "notify_service": "z. B. notify.mobile_app_dein_handy. Zusätzlich gibt es immer eine Benachrichtigung in Home Assistant."
+        }
+      }
+    },
+    "error": {
+      "already_exists": "Diesen Batterietyp gibt es schon.",
+      "invalid_name": "Bitte einen Typ angeben."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "stock": { "name": "{type} Bestand" },
+      "days_left": { "name": "{type} Reichweite" },
+      "order_by": { "name": "{type} Bestellen bis" },
+      "total_stock": { "name": "Gesamtbestand" }
+    },
+    "binary_sensor": {
+      "reorder": { "name": "{type} Nachbestellen" },
+      "reorder_any": { "name": "Nachbestellen nötig" }
+    },
+    "number": {
+      "set_stock": { "name": "{type} Bestand setzen" }
+    },
+    "button": {
+      "use_one": { "name": "{type} Eine entnehmen" },
+      "add_pack": { "name": "{type} Packung einlagern" }
+    }
+  },
+  "services": {
+    "add_batteries": {
+      "name": "Batterien einlagern",
+      "description": "Erhöht den Bestand.",
+      "fields": { "amount": { "name": "Anzahl", "description": "Wie viele Batterien dazukommen." } }
+    },
+    "use_batteries": {
+      "name": "Batterien entnehmen",
+      "description": "Verringert den Bestand und zählt als Verbrauch (für die Prognose).",
+      "fields": { "amount": { "name": "Anzahl", "description": "Wie viele Batterien entnommen wurden." } }
+    },
+    "set_stock": {
+      "name": "Bestand setzen",
+      "description": "Setzt den Bestand fest (Inventur), ohne den Verbrauch zu ändern.",
+      "fields": { "amount": { "name": "Anzahl", "description": "Neuer Bestand." } }
+    }
+  }
+}

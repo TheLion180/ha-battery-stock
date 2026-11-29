@@ -1,0 +1,102 @@
+{
+  "title": "Battery Stock",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Battery Stock",
+        "description": "Tracks your battery supply and tells you when to reorder. You add battery types after setup under \"Configure\"."
+      }
+    },
+    "abort": { "single_instance_allowed": "Battery Stock is already set up." }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Battery Stock",
+        "menu_options": {
+          "add_type": "Add battery type",
+          "edit_type": "Edit battery type",
+          "remove_type": "Remove battery type",
+          "settings": "General settings"
+        }
+      },
+      "add_type": {
+        "title": "Add battery type",
+        "data": {
+          "name": "Type (e.g. AAA, CR2032)",
+          "min_stock": "Reorder level",
+          "pack_size": "Pack size",
+          "order_url": "Order link (optional)"
+        },
+        "data_description": {
+          "min_stock": "At or below this stock you are asked to reorder.",
+          "pack_size": "How many batteries come in a pack you buy."
+        }
+      },
+      "edit_type": { "title": "Edit battery type", "data": { "type": "Battery type" } },
+      "edit_type_details": {
+        "title": "Edit {type}",
+        "data": {
+          "min_stock": "Reorder level",
+          "pack_size": "Pack size",
+          "order_url": "Order link (optional)"
+        }
+      },
+      "remove_type": {
+        "title": "Remove battery type",
+        "description": "The stored stock of these types will be lost.",
+        "data": { "types": "Types to remove" }
+      },
+      "settings": {
+        "title": "General settings",
+        "data": {
+          "lead_time_days": "Delivery time",
+          "notify_service": "Notification service (optional)",
+          "auto_deduct": "Automatically deduct battery changes from Battery Notes"
+        },
+        "data_description": {
+          "lead_time_days": "Taken into account when calculating the order date.",
+          "notify_service": "e.g. notify.mobile_app_your_phone. A Home Assistant notification is always created as well."
+        }
+      }
+    },
+    "error": {
+      "already_exists": "This battery type already exists.",
+      "invalid_name": "Please enter a type."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "stock": { "name": "{type} stock" },
+      "days_left": { "name": "{type} days left" },
+      "order_by": { "name": "{type} order by" },
+      "total_stock": { "name": "Total stock" }
+    },
+    "binary_sensor": {
+      "reorder": { "name": "{type} reorder" },
+      "reorder_any": { "name": "Reorder needed" }
+    },
+    "number": { "set_stock": { "name": "{type} set stock" } },
+    "button": {
+      "use_one": { "name": "{type} take one" },
+      "add_pack": { "name": "{type} add pack" }
+    }
+  },
+  "services": {
+    "add_batteries": {
+      "name": "Add batteries",
+      "description": "Increases the stock.",
+      "fields": { "amount": { "name": "Amount", "description": "How many batteries to add." } }
+    },
+    "use_batteries": {
+      "name": "Use batteries",
+      "description": "Decreases the stock and counts as consumption (used for the forecast).",
+      "fields": { "amount": { "name": "Amount", "description": "How many batteries were taken." } }
+    },
+    "set_stock": {
+      "name": "Set stock",
+      "description": "Sets the stock (inventory count) without changing consumption.",
+      "fields": { "amount": { "name": "Amount", "description": "New stock." } }
+    }
+  }
+}

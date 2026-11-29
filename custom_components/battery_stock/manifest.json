@@ -1,0 +1,13 @@
+{
+  "domain": "battery_stock",
+  "name": "Batterievorrat",
+  "codeowners": [],
+  "config_flow": true,
+  "dependencies": [],
+  "documentation": "https://github.com/DEIN_NAME/ha-battery-stock",
+  "integration_type": "service",
+  "iot_class": "calculated",
+  "issue_tracker": "https://github.com/DEIN_NAME/ha-battery-stock/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}

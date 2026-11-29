@@ -1,0 +1,44 @@
+add_batteries:
+  target:
+    entity:
+      integration: battery_stock
+      domain: sensor
+  fields:
+    amount:
+      required: true
+      example: 4
+      selector:
+        number:
+          min: 0
+          max: 9999
+          mode: box
+
+use_batteries:
+  target:
+    entity:
+      integration: battery_stock
+      domain: sensor
+  fields:
+    amount:
+      required: true
+      example: 2
+      selector:
+        number:
+          min: 0
+          max: 9999
+          mode: box
+
+set_stock:
+  target:
+    entity:
+      integration: battery_stock
+      domain: sensor
+  fields:
+    amount:
+      required: true
+      example: 10
+      selector:
+        number:
+          min: 0
+          max: 9999
+          mode: box
