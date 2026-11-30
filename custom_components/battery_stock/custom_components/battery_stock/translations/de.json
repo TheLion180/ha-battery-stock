@@ -1,0 +1,137 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Batterievorrat einrichten",
+        "description": "Batterien und Akkus legst du danach unter „Konfigurieren“ an.",
+        "data": { "lead_time_days": "Lieferzeit (Tage)" },
+        "data_description": {
+          "lead_time_days": "So viele Tage vor dem Ende des Bestands soll nachbestellt werden."
+        }
+      }
+    },
+    "abort": { "already_configured": "Batterievorrat ist bereits eingerichtet." }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Batterievorrat",
+        "menu_options": {
+          "add_item": "Neuen Eintrag anlegen",
+          "select_edit": "Eintrag bearbeiten",
+          "remove_item": "Eintrag löschen",
+          "settings": "Einstellungen"
+        }
+      },
+      "add_item": {
+        "title": "Neuen Eintrag anlegen",
+        "description": "Dieselbe Bezeichnung kann es einmal als Batterie und einmal als Akku geben, z. B. AAA.",
+        "data": {
+          "name": "Bezeichnung",
+          "kind": "Art",
+          "min_stock": "Mindestbestand",
+          "stock": "Aktueller Bestand"
+        },
+        "data_description": {
+          "name": "z. B. AA, AAA, 9V, CR2032",
+          "min_stock": "Batterie: Warnung, wenn der Bestand diesen Wert erreicht oder darunter fällt. Akku: Warnung, wenn die Gesamtzahl darunter fällt (0 = aus).",
+          "stock": "Bei Akkus zählen hier die geladenen Akkus."
+        }
+      },
+      "select_edit": {
+        "title": "Eintrag bearbeiten",
+        "data": { "item": "Eintrag" }
+      },
+      "edit_item": {
+        "title": "{item} bearbeiten",
+        "data": {
+          "min_stock": "Mindestbestand",
+          "stock": "Im Bestand",
+          "in_use": "In Benutzung",
+          "empty": "Leer",
+          "charging": "Lädt"
+        }
+      },
+      "remove_item": {
+        "title": "Eintrag löschen",
+        "description": "Der Eintrag samt Verlauf wird endgültig gelöscht.",
+        "data": { "item": "Eintrag", "confirm": "Ja, endgültig löschen" }
+      },
+      "settings": {
+        "title": "Einstellungen",
+        "data": { "lead_time_days": "Lieferzeit (Tage)" },
+        "data_description": {
+          "lead_time_days": "So viele Tage vor dem Ende des Bestands soll nachbestellt werden."
+        }
+      }
+    },
+    "error": {
+      "already_exists": "Diese Kombination aus Bezeichnung und Art gibt es schon.",
+      "invalid_name": "Bitte eine gültige Bezeichnung angeben.",
+      "not_confirmed": "Bitte das Löschen bestätigen."
+    }
+  },
+  "selector": {
+    "kind": {
+      "options": {
+        "battery": "Batterie (Einweg)",
+        "rechargeable": "Akku (wiederaufladbar)"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "stock_battery": { "name": "Bestand" },
+      "stock_rechargeable": { "name": "Im Bestand (geladen)" },
+      "in_use": { "name": "In Benutzung" },
+      "empty": { "name": "Leer" },
+      "charging": { "name": "Lädt" },
+      "total": { "name": "Gesamt" },
+      "days_left": { "name": "Reicht noch" },
+      "reorder_date": { "name": "Nachbestellen bis" },
+      "reorder_count": { "name": "Zum Nachbestellen" }
+    },
+    "binary_sensor": {
+      "needs_reorder": { "name": "Nachbestellen" },
+      "any_reorder": { "name": "Nachbestellung nötig" }
+    }
+  },
+  "services": {
+    "add": {
+      "name": "Hinzufügen",
+      "description": "Neu gekaufte Batterien oder Akkus zum Bestand hinzufügen.",
+      "fields": { "count": { "name": "Anzahl", "description": "Standard: 1" } }
+    },
+    "use": {
+      "name": "Entnehmen",
+      "description": "Batterien oder volle Akkus aus dem Bestand nehmen. Akkus wechseln auf „in Benutzung“.",
+      "fields": { "count": { "name": "Anzahl", "description": "Standard: 1" } }
+    },
+    "mark_empty": {
+      "name": "Akkus sind leer",
+      "description": "Akkus von „in Benutzung“ auf „leer“ setzen.",
+      "fields": { "count": { "name": "Anzahl", "description": "Standard: 1" } }
+    },
+    "start_charging": {
+      "name": "Laden starten",
+      "description": "Leere Akkus ins Ladegerät legen.",
+      "fields": { "count": { "name": "Anzahl", "description": "Ohne Angabe: alle leeren Akkus." } }
+    },
+    "finish_charging": {
+      "name": "Laden beendet",
+      "description": "Geladene Akkus zurück in den Bestand legen.",
+      "fields": { "count": { "name": "Anzahl", "description": "Ohne Angabe: alle ladenden Akkus." } }
+    },
+    "set_counts": {
+      "name": "Bestand korrigieren",
+      "description": "Zahlen direkt setzen, z. B. nach einer Inventur. Nicht angegebene Werte bleiben unverändert.",
+      "fields": {
+        "stock": { "name": "Im Bestand", "description": "Neuer Bestand." },
+        "in_use": { "name": "In Benutzung", "description": "Nur für Akkus." },
+        "empty": { "name": "Leer", "description": "Nur für Akkus." },
+        "charging": { "name": "Lädt", "description": "Nur für Akkus." },
+        "min_stock": { "name": "Mindestbestand", "description": "Neuer Mindestbestand." }
+      }
+    }
+  }
+}

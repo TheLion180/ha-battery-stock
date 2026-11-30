@@ -1,0 +1,120 @@
+add:
+  target:
+    entity:
+      integration: battery_stock
+    device:
+      integration: battery_stock
+  fields:
+    count:
+      required: false
+      default: 1
+      selector:
+        number:
+          min: 1
+          max: 1000
+          mode: box
+
+use:
+  target:
+    entity:
+      integration: battery_stock
+    device:
+      integration: battery_stock
+  fields:
+    count:
+      required: false
+      default: 1
+      selector:
+        number:
+          min: 1
+          max: 1000
+          mode: box
+
+mark_empty:
+  target:
+    entity:
+      integration: battery_stock
+    device:
+      integration: battery_stock
+  fields:
+    count:
+      required: false
+      default: 1
+      selector:
+        number:
+          min: 1
+          max: 1000
+          mode: box
+
+start_charging:
+  target:
+    entity:
+      integration: battery_stock
+    device:
+      integration: battery_stock
+  fields:
+    count:
+      required: false
+      selector:
+        number:
+          min: 1
+          max: 1000
+          mode: box
+
+finish_charging:
+  target:
+    entity:
+      integration: battery_stock
+    device:
+      integration: battery_stock
+  fields:
+    count:
+      required: false
+      selector:
+        number:
+          min: 1
+          max: 1000
+          mode: box
+
+set_counts:
+  target:
+    entity:
+      integration: battery_stock
+    device:
+      integration: battery_stock
+  fields:
+    stock:
+      required: false
+      selector:
+        number:
+          min: 0
+          max: 100000
+          mode: box
+    in_use:
+      required: false
+      selector:
+        number:
+          min: 0
+          max: 100000
+          mode: box
+    empty:
+      required: false
+      selector:
+        number:
+          min: 0
+          max: 100000
+          mode: box
+    charging:
+      required: false
+      selector:
+        number:
+          min: 0
+          max: 100000
+          mode: box
+    min_stock:
+      required: false
+      selector:
+        number:
+          min: 0
+          max: 100000
+          mode: box

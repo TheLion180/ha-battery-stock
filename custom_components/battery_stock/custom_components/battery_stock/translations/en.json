@@ -1,0 +1,137 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Set up Battery Stock",
+        "description": "Add your batteries and rechargeables afterwards via “Configure”.",
+        "data": { "lead_time_days": "Delivery time (days)" },
+        "data_description": {
+          "lead_time_days": "Reorder this many days before the stock runs out."
+        }
+      }
+    },
+    "abort": { "already_configured": "Battery Stock is already set up." }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Battery Stock",
+        "menu_options": {
+          "add_item": "Add new entry",
+          "select_edit": "Edit entry",
+          "remove_item": "Delete entry",
+          "settings": "Settings"
+        }
+      },
+      "add_item": {
+        "title": "Add new entry",
+        "description": "The same name can exist once as battery and once as rechargeable, e.g. AAA.",
+        "data": {
+          "name": "Name",
+          "kind": "Type",
+          "min_stock": "Minimum stock",
+          "stock": "Current stock"
+        },
+        "data_description": {
+          "name": "e.g. AA, AAA, 9V, CR2032",
+          "min_stock": "Battery: warn when stock reaches or falls below this value. Rechargeable: warn when the total count falls below it (0 = off).",
+          "stock": "For rechargeables this counts the charged ones."
+        }
+      },
+      "select_edit": {
+        "title": "Edit entry",
+        "data": { "item": "Entry" }
+      },
+      "edit_item": {
+        "title": "Edit {item}",
+        "data": {
+          "min_stock": "Minimum stock",
+          "stock": "In stock",
+          "in_use": "In use",
+          "empty": "Empty",
+          "charging": "Charging"
+        }
+      },
+      "remove_item": {
+        "title": "Delete entry",
+        "description": "The entry and its history will be deleted permanently.",
+        "data": { "item": "Entry", "confirm": "Yes, delete permanently" }
+      },
+      "settings": {
+        "title": "Settings",
+        "data": { "lead_time_days": "Delivery time (days)" },
+        "data_description": {
+          "lead_time_days": "Reorder this many days before the stock runs out."
+        }
+      }
+    },
+    "error": {
+      "already_exists": "This combination of name and type already exists.",
+      "invalid_name": "Please enter a valid name.",
+      "not_confirmed": "Please confirm the deletion."
+    }
+  },
+  "selector": {
+    "kind": {
+      "options": {
+        "battery": "Battery (single-use)",
+        "rechargeable": "Rechargeable"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "stock_battery": { "name": "Stock" },
+      "stock_rechargeable": { "name": "In stock (charged)" },
+      "in_use": { "name": "In use" },
+      "empty": { "name": "Empty" },
+      "charging": { "name": "Charging" },
+      "total": { "name": "Total" },
+      "days_left": { "name": "Lasts for" },
+      "reorder_date": { "name": "Reorder by" },
+      "reorder_count": { "name": "To reorder" }
+    },
+    "binary_sensor": {
+      "needs_reorder": { "name": "Reorder" },
+      "any_reorder": { "name": "Reorder needed" }
+    }
+  },
+  "services": {
+    "add": {
+      "name": "Add",
+      "description": "Add newly bought batteries or rechargeables to the stock.",
+      "fields": { "count": { "name": "Count", "description": "Default: 1" } }
+    },
+    "use": {
+      "name": "Take",
+      "description": "Take batteries or charged rechargeables from the stock. Rechargeables become “in use”.",
+      "fields": { "count": { "name": "Count", "description": "Default: 1" } }
+    },
+    "mark_empty": {
+      "name": "Rechargeables are empty",
+      "description": "Move rechargeables from “in use” to “empty”.",
+      "fields": { "count": { "name": "Count", "description": "Default: 1" } }
+    },
+    "start_charging": {
+      "name": "Start charging",
+      "description": "Put empty rechargeables into the charger.",
+      "fields": { "count": { "name": "Count", "description": "Default: all empty ones." } }
+    },
+    "finish_charging": {
+      "name": "Charging finished",
+      "description": "Move charged rechargeables back into the stock.",
+      "fields": { "count": { "name": "Count", "description": "Default: all charging ones." } }
+    },
+    "set_counts": {
+      "name": "Correct counts",
+      "description": "Set numbers directly, e.g. after an inventory. Omitted values stay unchanged.",
+      "fields": {
+        "stock": { "name": "In stock", "description": "New stock." },
+        "in_use": { "name": "In use", "description": "Rechargeables only." },
+        "empty": { "name": "Empty", "description": "Rechargeables only." },
+        "charging": { "name": "Charging", "description": "Rechargeables only." },
+        "min_stock": { "name": "Minimum stock", "description": "New minimum." }
+      }
+    }
+  }
+}
